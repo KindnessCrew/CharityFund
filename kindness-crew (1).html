@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kindness Crew</title>
+<meta name="description" content="Kindness Crew is a nonprofit organization helping people in need in our community, with most of our work centered on children — through food support, mentorship, and family care.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF6EF;
+    --bg-alt:#F1E8DC;
+    --bg-deep:#16302B;
+    --ink:#16302B;
+    --ink-soft:#4A6059;
+    --ink-faint:#8AA098;
+    --gold:#D9A441;
+    --gold-deep:#B9821E;
+    --rose:#D97B72;
+    --rose-deep:#BD5B50;
+    --sage:#7A9B76;
+    --paper:#FFFDF9;
+    --tape:rgba(217,164,65,0.35);
+    --shadow: rgba(22,48,43,0.16);
+    --maxw: 1120px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  h1,h2,h3,.serif{ font-family:'Instrument Serif', serif; font-weight:400; letter-spacing:0.01em;}
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  ::selection{ background:var(--gold); color:var(--paper); }
+
+  /* ---------- focus visibility ---------- */
+  a:focus-visible, button:focus-visible{
+    outline:2.5px solid var(--rose-deep);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,246,239,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(22,48,43,0.08);
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:'Work Sans'; font-weight:600; font-size:1.05rem; letter-spacing:0.01em;}
+  .brand .mark{ width:30px; height:30px; }
+  .navlinks{ display:flex; gap:28px; font-size:0.92rem; color:var(--ink-soft);}
+  .navlinks a{ position:relative; padding:4px 0; }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0; height:1.5px; width:0%;
+    background:var(--rose-deep); transition:width .25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  .navlinks{ display:none; }
+  @media (min-width:720px){ .navlinks{ display:flex; } }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px; border-radius:100px;
+    font-size:0.9rem; font-weight:600; letter-spacing:0.01em;
+    border:1.5px solid transparent; cursor:pointer;
+    position:relative; overflow:hidden;
+  }
+  .btn-primary{ background:var(--rose-deep); color:var(--paper); }
+  .btn-primary:hover{ background:var(--ink); }
+  .btn-ghost{ border-color:rgba(22,48,43,0.25); color:var(--ink); background:transparent;}
+  .btn-ghost:hover{ border-color:var(--ink); background:rgba(22,48,43,0.05); }
+  .btn .ripple-hit{
+    position:absolute; border-radius:50%; background:rgba(255,255,255,0.55);
+    transform:scale(0); animation:rippleHit .6s ease-out forwards; pointer-events:none;
+  }
+  @keyframes rippleHit{ to{ transform:scale(3.2); opacity:0; } }
+
+  /* ---------- hero ---------- */
+  .hero{ position:relative; padding:76px 0 64px; overflow:hidden; }
+  .hero-ripples{
+    position:absolute; left:50%; top:36%; width:1; height:1;
+    pointer-events:none;
+  }
+  .hero-ripples span{
+    position:absolute; left:0; top:0; border-radius:50%;
+    border:1.5px solid var(--rose); opacity:0;
+    transform:translate(-50%,-50%);
+    animation:rippleOut 5.5s ease-out infinite;
+  }
+  .hero-ripples span:nth-child(1){ animation-delay:0s; }
+  .hero-ripples span:nth-child(2){ animation-delay:1.4s; }
+  .hero-ripples span:nth-child(3){ animation-delay:2.8s; }
+  .hero-ripples span:nth-child(4){ animation-delay:4.2s; }
+  @keyframes rippleOut{
+    0%{ width:10px; height:10px; opacity:0.55; }
+    80%{ opacity:0.08; }
+    100%{ width:640px; height:640px; opacity:0; }
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--rose-deep); font-weight:600; margin-bottom:22px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--rose-deep); }
+  .hero h1{
+    position:relative; z-index:2;
+    font-size:clamp(2.6rem, 6.5vw, 4.6rem);
+    line-height:1.04; max-width:14ch; color:var(--ink);
+  }
+  .hero h1 em{ font-style:italic; color:var(--rose-deep); }
+  .hero-sub{
+    position:relative; z-index:2;
+    max-width:46ch; margin-top:22px; font-size:1.08rem; color:var(--ink-soft);
+  }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; position:relative; z-index:2;}
+  .hero-stats{
+    margin-top:64px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    border-top:1px solid rgba(22,48,43,0.12); padding-top:28px; position:relative; z-index:2;
+  }
+  .hero-stats div b{ display:block; font-family:'Instrument Serif'; font-size:2.1rem; color:var(--ink); }
+  .hero-stats div span{ font-size:0.82rem; color:var(--ink-soft); }
+
+  /* ---------- section shell ---------- */
+  section{ padding:88px 0; }
+  .section-alt{ background:var(--bg-alt); }
+  .kicker{
+    font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--sage); font-weight:600; margin-bottom:14px;
+  }
+  .section-head{ max-width:640px; margin-bottom:52px; }
+  .section-head h2{ font-size:clamp(1.9rem, 4vw, 2.7rem); line-height:1.15; }
+  .section-head p{ margin-top:16px; color:var(--ink-soft); font-size:1.02rem; max-width:52ch; }
+
+  /* ---------- mission / illustration ---------- */
+  .mission-grid{ display:grid; grid-template-columns:1fr; gap:48px; align-items:center; }
+  @media (min-width:860px){ .mission-grid{ grid-template-columns:0.9fr 1fr; } }
+  .mission-copy p{ color:var(--ink-soft); margin-top:16px; font-size:1.02rem; max-width:50ch; }
+  .mission-copy p+p{ margin-top:14px; }
+  .hands-illo{ width:100%; height:auto; }
+
+  /* ---------- programs ---------- */
+  .programs{ display:grid; grid-template-columns:1fr; gap:22px; }
+  @media (min-width:720px){ .programs{ grid-template-columns:repeat(3,1fr); } }
+  .prog-card{
+    background:var(--paper); border-radius:18px; padding:30px 26px;
+    box-shadow:0 10px 30px -18px var(--shadow); border:1px solid rgba(22,48,43,0.06);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .prog-card:hover{ transform:translateY(-6px); box-shadow:0 20px 40px -20px var(--shadow); }
+  .prog-icon{ width:52px; height:52px; margin-bottom:20px; }
+  .prog-card h3{ font-size:1.4rem; margin-bottom:10px; }
+  .prog-card p{ color:var(--ink-soft); font-size:0.95rem; }
+  .prog-card .figure{
+    margin-top:18px; font-family:'Instrument Serif'; font-style:italic; font-size:1.6rem; color:var(--rose-deep);
+  }
+  .prog-card .figure small{ font-family:'Work Sans'; font-style:normal; font-size:0.72rem; color:var(--ink-faint); display:block; margin-top:2px; letter-spacing:0.05em; text-transform:uppercase;}
+
+  /* ---------- quote wall (signature element) ---------- */
+  .quote-wall{
+    display:grid; grid-template-columns:1fr; gap:34px 22px;
+    padding-top:6px;
+  }
+  @media (min-width:640px){ .quote-wall{ grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:980px){ .quote-wall{ grid-template-columns:repeat(3,1fr); } }
+  .note{
+    position:relative; background:var(--paper); padding:34px 26px 28px;
+    clip-path: polygon(2% 4%, 22% 0%, 45% 3%, 68% 0%, 89% 4%, 100% 18%, 98% 45%, 100% 74%, 96% 98%, 74% 100%, 50% 97%, 28% 100%, 4% 96%, 0% 70%, 3% 42%, 0% 20%);
+    box-shadow:0 16px 34px -20px var(--shadow);
+  }
+  .note:nth-child(odd){ transform:rotate(-1.6deg); }
+  .note:nth-child(even){ transform:rotate(1.4deg); }
+  .note:nth-child(3n){ transform:rotate(-0.6deg); }
+  .note:hover{ transform:rotate(0deg) translateY(-4px); transition:transform .3s ease; }
+  .note .tape{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-3deg);
+    width:74px; height:26px; background:var(--tape);
+    border:1px solid rgba(217,164,65,0.5);
+  }
+  .note:nth-child(even) .tape{ transform:translateX(-50%) rotate(4deg); background:rgba(122,155,118,0.3); border-color:rgba(122,155,118,0.5); }
+  .note p.qt{
+    font-family:'Instrument Serif'; font-style:italic; font-size:1.32rem; line-height:1.32; color:var(--ink);
+  }
+  .note .attr{ margin-top:16px; font-size:0.82rem; color:var(--ink-soft); font-weight:500; }
+  .note .attr::before{ content:"— "; }
+
+  /* ---------- impact / ripple divider ---------- */
+  .ripple-band{
+    position:relative; padding:64px 0; background:var(--bg-deep); color:var(--paper); overflow:hidden;
+  }
+  .ripple-band::before{
+    content:""; position:absolute; inset:0;
+    background-image: radial-gradient(circle at 12% 30%, rgba(217,164,65,0.16), transparent 45%),
+                       radial-gradient(circle at 85% 70%, rgba(217,123,114,0.16), transparent 45%);
+  }
+  .ripple-band .wrap{ position:relative; z-index:2; }
+  .impact-grid{ display:grid; grid-template-columns:1fr; gap:36px; text-align:left; }
+  @media (min-width:720px){ .impact-grid{ grid-template-columns:repeat(4,1fr); } }
+  .impact-grid b{ display:block; font-family:'Instrument Serif'; font-size:2.6rem; color:#F3D9A6; }
+  .impact-grid span{ font-size:0.86rem; color:rgba(250,246,239,0.72); }
+  .band-head{ max-width:560px; margin-bottom:44px; }
+  .band-head h2{ font-size:clamp(1.8rem,3.6vw,2.4rem); color:var(--paper); }
+  .band-head p{ color:rgba(250,246,239,0.72); margin-top:12px; }
+
+  /* ---------- gift tiers ---------- */
+  .tiers{ display:grid; grid-template-columns:1fr; gap:20px; }
+  @media (min-width:760px){ .tiers{ grid-template-columns:repeat(3,1fr); } }
+  .tier{
+    border:1.5px solid rgba(22,48,43,0.14); border-radius:18px; padding:30px 26px;
+    background:var(--paper); position:relative;
+  }
+  .tier.feat{ border-color:var(--rose-deep); }
+  .tier .amt{ font-family:'Instrument Serif'; font-size:2.2rem; color:var(--rose-deep); }
+  .tier p{ color:var(--ink-soft); margin-top:10px; font-size:0.95rem; }
+  .tier .tag{
+    position:absolute; top:-13px; right:24px; background:var(--rose-deep); color:var(--paper);
+    font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; padding:5px 12px; border-radius:100px;
+  }
+
+  /* ---------- crew mosaic ---------- */
+  .mosaic{ display:flex; flex-wrap:wrap; gap:9px; max-width:640px; margin:0 auto; }
+  .mosaic span{
+    width:14px; height:14px; border-radius:50%; opacity:0.85;
+    animation:pulseDot 3.6s ease-in-out infinite;
+  }
+  @keyframes pulseDot{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.35); } }
+
+  /* ---------- final CTA ---------- */
+  .cta-final{ text-align:center; padding:96px 0 100px; }
+  .cta-final h2{ font-size:clamp(2.1rem,5vw,3.2rem); max-width:16ch; margin:0 auto 20px; }
+  .cta-final p{ color:var(--ink-soft); max-width:48ch; margin:0 auto 34px; }
+  .cta-actions{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+
+  /* ---------- footer ---------- */
+  footer{ border-top:1px solid rgba(22,48,43,0.1); padding:44px 0; }
+  footer .wrap{ display:flex; flex-direction:column; gap:18px; }
+  @media (min-width:640px){ footer .wrap{ flex-direction:row; justify-content:space-between; align-items:center; } }
+  footer .fbrand{ font-family:'Instrument Serif'; font-size:1.2rem; }
+  footer .flinks{ display:flex; gap:22px; font-size:0.86rem; color:var(--ink-soft); }
+  footer .fnote{ font-size:0.78rem; color:var(--ink-faint); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="15" stroke="#D97B72" stroke-width="1.4" opacity="0.55"/>
+        <circle cx="16" cy="16" r="9.5" stroke="#D9A441" stroke-width="1.4" opacity="0.7"/>
+        <circle cx="16" cy="16" r="4" fill="#16302B"/>
+      </svg>
+      Kindness Crew
+    </div>
+    <div class="navlinks">
+      <a href="#mission">Mission</a>
+      <a href="#programs">Programs</a>
+      <a href="#voices">Voices</a>
+      <a href="#give">Give</a>
+    </div>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSftzCVZ500vzpP66SnZoBjCgSQTLvyjNPfXkjPku3I-L5Vr9g/viewform?usp=dialog" target="_blank" rel="noopener" class="btn btn-primary">Donate</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-ripples"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>A registered nonprofit, powered by neighbors</div>
+    <h1>Kindness doesn't need <em>permission.</em><br>It just needs a crew.</h1>
+    <p class="hero-sub">Kindness Crew is a nonprofit helping people in need in our community — most of them children. From groceries for struggling families to weekly mentoring and a hand held through hard weeks, every gift moves in one direction: toward a kid or a neighbor who needed it this week.</p>
+    <div class="hero-actions">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSftzCVZ500vzpP66SnZoBjCgSQTLvyjNPfXkjPku3I-L5Vr9g/viewform?usp=dialog" target="_blank" rel="noopener" class="btn btn-primary">Give today</a>
+      <a href="#programs" class="btn btn-ghost">See where it goes</a>
+    </div>
+  </div>
+</header>
+
+<section id="mission">
+  <div class="wrap mission-grid">
+    <svg class="hands-illo" viewBox="0 0 360 360" fill="none">
+      <circle cx="180" cy="180" r="176" stroke="#D9A441" stroke-width="1" opacity="0.35"/>
+      <circle cx="180" cy="180" r="140" stroke="#D97B72" stroke-width="1" opacity="0.3"/>
+      <path d="M96 210c8-34 30-58 64-64 6-18 24-30 44-28 24 2 40 20 42 44 20 4 34 20 34 42 0 26-22 46-48 46H132c-28 0-46-20-36-40z" fill="#F1E8DC" stroke="#16302B" stroke-width="1.6"/>
+      <path d="M138 168c4-14 16-24 30-24s26 10 30 24" stroke="#BD5B50" stroke-width="2" stroke-linecap="round"/>
+      <path d="M118 216c26-8 54-8 80 0" stroke="#7A9B76" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="150" cy="150" r="5" fill="#D97B72"/>
+      <circle cx="206" cy="150" r="5" fill="#D9A441"/>
+      <circle cx="178" cy="120" r="5" fill="#7A9B76"/>
+    </svg>
+    <div class="mission-copy">
+      <div class="kicker">Why we exist</div>
+      <h2 class="serif" style="font-size:2.2rem; line-height:1.18;">We believe generosity works best in small, direct loops.</h2>
+      <p>Kindness Crew started with six friends splitting a grocery bill for a neighbor between jobs. Word spread. Now we're a registered nonprofit organization helping people in need across our community — and while everyone is welcome to lean on us, most of the people we serve are children: kids going hungry, falling behind in school, or growing up without steady support at home.</p>
+      <p>No layers, no waiting rooms. Just people showing up for people, on a schedule that fits real life.</p>
+    </div>
+  </div>
+</section>
+
+<section id="programs" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Where your gift goes</div>
+      <h2>Three doors. One crew behind each of them.</h2>
+      <p>Most of what we do centers on children — but a family in crisis or an elder alone counts too. Pick a cause that means something to you, or let us route your gift to whoever needs it most this week.</p>
+    </div>
+    <div class="programs">
+      <div class="prog-card">
+        <svg class="prog-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M10 24c0-9 7-16 16-16s16 7 16 16" stroke="#D97B72" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 24h36l-3 14a6 6 0 01-6 5H17a6 6 0 01-6-5L8 24z" fill="#F1E8DC" stroke="#16302B" stroke-width="1.8"/>
+          <path d="M18 24v-2M26 24v-2M34 24v-2" stroke="#BD5B50" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>Food &amp; Shelter</h3>
+        <p>Emergency groceries, rent gaps, and warm beds for families one bad week from crisis.</p>
+      </div>
+      <div class="prog-card">
+        <svg class="prog-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M8 16l18-8 18 8-18 8-18-8z" fill="#F1E8DC" stroke="#16302B" stroke-width="1.8"/>
+          <path d="M14 20v10c0 4 6 7 12 7s12-3 12-7V20" stroke="#7A9B76" stroke-width="2"/>
+          <path d="M44 16v10" stroke="#D9A441" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>Youth Mentorship</h3>
+        <p>One-on-one pairing with kids navigating school, home life, or a rough patch alone.</p>
+      </div>
+      <div class="prog-card">
+        <svg class="prog-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M26 42s-16-10-16-22a10 10 0 0116-8 10 10 0 0116 8c0 12-16 22-16 22z" fill="#F1E8DC" stroke="#16302B" stroke-width="1.8"/>
+          <path d="M18 22l5 5 9-9" stroke="#D97B72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Elder Companionship</h3>
+        <p>Weekly visits, rides to appointments, and someone who remembers their birthday.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ripple-band">
+  <div class="wrap">
+    <div class="band-head">
+      <div class="kicker" style="color:#F3D9A6;">The ripple effect</div>
+      <h2 class="serif">One gift rarely stops at one person.</h2>
+      <p>A grocery gift card frees up rent money. A mentoring hour becomes a kid who mentors someone younger. That's the whole point.</p>
+    </div>
+  </div>
+</div>
+
+<section id="voices">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Voices from the crew</div>
+      <h2>Notes pinned to our board</h2>
+      <p>From the people who give, the people who show up, and the people who've been on both sides.</p>
+    </div>
+    <div class="quote-wall">
+      <div class="note"><div class="tape"></div>
+        <p class="qt">"No one has ever become poor by giving."</p>
+        <div class="attr">Anne Frank</div>
+      </div>
+      <div class="note"><div class="tape"></div>
+        <p class="qt">"I used to be the one they delivered groceries to. Last month I delivered my first box."</p>
+        <div class="attr">Priya, member since 2023</div>
+      </div>
+      <div class="note"><div class="tape"></div>
+        <p class="qt">"Carry out a random act of kindness, with no expectation of reward."</p>
+        <div class="attr">Princess Diana</div>
+      </div>
+      <div class="note"><div class="tape"></div>
+        <p class="qt">"My mentee texted me his report card before he told his mom. That's the whole job right there."</p>
+        <div class="attr">Marcus, mentor since 2021</div>
+      </div>
+      <div class="note"><div class="tape"></div>
+        <p class="qt">"Kindness is a language the deaf can hear and the blind can see."</p>
+        <div class="attr">Mark Twain</div>
+      </div>
+      <div class="note"><div class="tape"></div>
+        <p class="qt">"Mrs. Alvarez waits by the window on Thursdays now. That's when we visit. That's the whole ask."</p>
+        <div class="attr">Dani, elder companion volunteer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="give" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Give a gift</div>
+      <h2>Pick a size. We'll handle where it lands.</h2>
+      <p>One-time or monthly, every tier is matched to a real, current need — never a general pool.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="amt">$15</div>
+        <p>Covers three days of groceries for a family between paychecks.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSftzCVZ500vzpP66SnZoBjCgSQTLvyjNPfXkjPku3I-L5Vr9g/viewform?usp=dialog" target="_blank" rel="noopener" class="btn btn-ghost" style="margin-top:20px; width:100%; justify-content:center;">Give $15</a>
+      </div>
+      <div class="tier feat">
+        <div class="tag">Most chosen</div>
+        <div class="amt">$40</div>
+        <p>Funds a full month of weekly mentoring sessions for one student.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSftzCVZ500vzpP66SnZoBjCgSQTLvyjNPfXkjPku3I-L5Vr9g/viewform?usp=dialog" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:20px; width:100%; justify-content:center;">Give $40</a>
+      </div>
+      <div class="tier">
+        <div class="amt">$100</div>
+        <p>Keeps an elder companionship pairing running for an entire season.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSftzCVZ500vzpP66SnZoBjCgSQTLvyjNPfXkjPku3I-L5Vr9g/viewform?usp=dialog" target="_blank" rel="noopener" class="btn btn-ghost" style="margin-top:20px; width:100%; justify-content:center;">Give $100</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap" style="text-align:center;">
+    <div class="kicker" style="justify-content:center; display:flex;">This is the crew</div>
+    <p style="color:var(--ink-soft); max-width:44ch; margin:0 auto 30px;">Every dot below is a neighbor who gave, mentored, or showed up this month.</p>
+    <div class="mosaic" id="mosaic"></div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap">
+    <div class="kicker" style="justify-content:center; display:flex;">Ready when you are</div>
+    <h2 class="serif">You don't need a big gesture. You need to start.</h2>
+    <p>Five minutes and fifteen dollars is enough to be part of this. We'll show you exactly where it went.</p>
+    <div class="cta-actions">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSftzCVZ500vzpP66SnZoBjCgSQTLvyjNPfXkjPku3I-L5Vr9g/viewform?usp=dialog" target="_blank" rel="noopener" class="btn btn-primary">Donate now</a>
+      <a href="#" class="btn btn-ghost">Volunteer instead</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">Kindness Crew</div>
+    <div class="flinks">
+      <a href="#mission">Mission</a>
+      <a href="#programs">Programs</a>
+      <a href="#give">Give</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="fnote">© Kindness Crew · A nonprofit organization helping people in need, mostly children</div>
+  </div>
+</footer>
+
+<script>
+  // Ripple click effect on buttons
+  document.querySelectorAll('.btn').forEach(btn=>{
+    btn.addEventListener('click', function(e){
+      const rect = this.getBoundingClientRect();
+      const hit = document.createElement('span');
+      hit.className = 'ripple-hit';
+      const size = Math.max(rect.width, rect.height);
+      hit.style.width = hit.style.height = size + 'px';
+      hit.style.left = (e.clientX - rect.left - size/2) + 'px';
+      hit.style.top = (e.clientY - rect.top - size/2) + 'px';
+      this.appendChild(hit);
+      setTimeout(()=>hit.remove(), 650);
+    });
+  });
+
+  // Crew mosaic dots
+  const colors = ['#D97B72','#D9A441','#7A9B76','#16302B'];
+  const mosaic = document.getElementById('mosaic');
+  for(let i=0;i<180;i++){
+    const dot = document.createElement('span');
+    dot.style.background = colors[Math.floor(Math.random()*colors.length)];
+    dot.style.opacity = (0.55 + Math.random()*0.45).toFixed(2);
+    dot.style.animationDelay = (Math.random()*3.6).toFixed(2)+'s';
+    mosaic.appendChild(dot);
+  }
+</script>
+
+</body>
+</html>
